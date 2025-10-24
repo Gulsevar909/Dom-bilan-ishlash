@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>DOM misollar (oddiy variant)</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f4f4f4;
+padding: 20px;
+}
+.block {
+background: white;
+border: 1px solid #ccc;
+border-radius: 8px;
+padding: 15px;
+margin-bottom: 20px;
+}
+button {
+margin-top: 10px;
+padding: 5px 10px;
+border-radius: 5px;
+border: none;
+background: #007bff;
+color: white;
+cursor: pointer;
+}
+button:hover { background: #0056b3; }
+img { max-width: 150px; border-radius: 5px; }
+.highlight { background: rgb(111, 188, 224); }
+</style>
+</head>
+<body>
+
+<h1>DOM bilan ishlash – Oddiy misollar</h1>
+<div class="block">
+<h3>1. innerText, textContent, innerHTML</h3>
+<p id="textExample">Salom <b>dunyo</b>!</p>
+<button onclick="useInnerText()">innerText</button>
+<button onclick="useTextContent()">textContent</button>
+<button onclick="useInnerHTML()">innerHTML</button>
+</div>
+<div class="block">
+<h3>2. Input value bilan ishlash</h3>
+<input id="myInput" value="Gulsevar">
+<button onclick="readValue()">Qiymatni o‘qish</button>
+<button onclick="setValue()">Qiymatni o‘rnatish</button>
+</div>
+<div class="block">
+<h3>3. Atributlar bilan ishlash</h3>
+<a id="myLink" href="https://google.com">Google</a><br>
+<button onclick="getHref()">getAttribute</button>
+<button onclick="setHref()">setAttribute</button>
+<button onclick="removeHref()">removeAttribute</button>
+</div>
+<div class="block">
+<h3>4. Rasm manzilini (src) o‘zgartirish</h3>
+<img id="myImg" src="https://via.placeholder.com/150?text=Cat" alt="rasm">
+<br>
+<button onclick="changeToDog()">Dog</button><button onclick="changeToCat()">Cat</button>
+</div>
+<div class="block">
+<h3>5. Style va classList bilan ishlash</h3>
+<p id="styleText">Bu matnning stili o‘zgaradi</p>
+<button onclick="changeColor()">Rangni o‘zgartir</button>
+<button onclick="addClass()">Class qo‘shish</button>
+<button onclick="removeClass()">Classni olib tashlash</button>
+<button onclick="toggleClass()">Classni yoqish/o‘chirish</button>
+</div>
+<div class="block">
+  <h3>6. Parol bilan ishlash</h3>
+  <input type="password" id="myPassword" placeholder="Parolni kiriting">
+  <button onclick="checkPassword()">Tekshirish</button>
+  <p id="passwordMessage"></p>
+
+  <img id="secretImage" src="Untitled.jpeg" alt="Ajoyib  rasm" style="display: none; margin-top: 10px; border: 3px solid #ccc; border-radius: 8px; max-width: 100%;">
+</div>
+
+<script>
+function checkPassword() {
+  let password = document.getElementById('myPassword').value;
+  let message = document.getElementById('passwordMessage');
+  let image = document.getElementById('secretImage');
+
+  if (password === '347') {
+    message.textContent = 'Parol to‘g‘ri!';
+    message.style.color = 'green';
+    image.style.display = 'block';
+  } else {
+    message.textContent = 'Parol 347. Qaytadan urinib ko‘ring.';
+    message.style.color = 'red';
+    image.style.display = 'none'; 
+  }
+}
+
+function useInnerText() {
+let el = document.getElementById('textExample');
+alert('innerText: ' + el.innerText);
+el.innerText = 'Bu innerText bilan yozildi';
+}
+function useTextContent() {
+let el = document.getElementById('textExample');
+alert('textContent: ' + el.textContent);
+el.textContent = 'Bu textContent bilan yozildi';
+}
+function useInnerHTML() {
+let el = document.getElementById('textExample');
+alert('innerHTML: ' + el.innerHTML);
+el.innerHTML = '<i>Bu innerHTML bilan yozildi</i>';
+}
+
+function readValue() {
+let input = document.getElementById('myInput');
+alert('Qiymat: ' + input.value);
+}
+function setValue() {
+let input = document.getElementById('myInput');
+input.value = 'Sherlock Holmes';
+alert('Yangi qiymat o‘rnatildi');
+}
+
+function getHref() {
+let link = document.getElementById('myLink');
+alert('Hozirgi href: ' + link.getAttribute('href'));
+}
+function setHref() {
+let link = document.getElementById('myLink');
+link.setAttribute('href', 'https://bing.com');
+alert('Href Bing saytiga o‘zgartirildi');
+}
+function removeHref() {
+let link = document.getElementById('myLink');
+link.removeAttribute('href');
+alert('Href atributi o‘chirildi');
+}
+function changeToDog() {document.getElementById('myImg').src =
+'https://i.pinimg.com/736x/04/73/1b/04731b0f1844871042c329b206b508de.jpg';
+}
+function changeToCat() {
+document.getElementById('myImg').src = 'https://marketplace.canva.com/8-1Kc/MAGoQJ8-1Kc/1/tl/canva-ginger-cat-with-paws-raised-in-air-MAGoQJ8-1Kc.jpg';
+}
+
+function changeColor() {
+let el = document.getElementById('styleText');
+el.style.color = 'red';
+el.style.fontSize = '20px';
+}
+function addClass() {
+document.getElementById('styleText').classList.add('highlight');
+}
+function removeClass() {
+document.getElementById('styleText').classList.remove('highlight');
+}
+function toggleClass() {
+document.getElementById('styleText').classList.toggle('highlight');
+}
+</script>
+</body>
+</html>
